@@ -1,0 +1,13 @@
+freeze: true
+author: "Joel Hakavuori"
+title-block-banner: false
+citation: true
+
+format:
+  html:
+    reference-location: margin
+    citation-location: margin
+    code-fold: true
+    code-tools: true
+    grid:
+      margin-width: 300px
