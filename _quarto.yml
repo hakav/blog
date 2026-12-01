@@ -9,8 +9,6 @@ website:
     left:
       - text: "Home"
         href: https://hakav.github.io/
-      - text: "Notes"
-        href: index.qmd
     right:
       - icon: github
         href: https://github.com/hakav
