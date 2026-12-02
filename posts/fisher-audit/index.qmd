@@ -5,7 +5,7 @@ date: "2026-12-02"
 
 ## Why steering vectors need an audit
 
-One of the simplest ways to modfy an LLM's behavior is to add a vector $v$ to the residual stream state $h$ at some layer of the model. For example, difference-of-means builds $v$ by running two sets of contrasting prompts, for example formal versus casual or science versus law, and taking the difference between their average states.
+One of the simplest ways to modify an LLM's behavior is to add a vector $v$ to the residual stream state $h$ at some layer of the model. For example, difference-of-means builds $v$ by running two sets of contrasting prompts, for example formal versus casual or science versus law, and taking the difference between their average states.
 
 This process changes the model's next-token probability distribution across all tokens in the vocabulary, which can derail the steered model in unexpected ways.
 
@@ -227,11 +227,11 @@ Mean top-10 curvature share 95.1%
 Prompt 1 · colliding tokens 'C', 'Yes', 'No' · wrapped/base curvature 0.186
 ```
 
-Token **`'C'` alone absorbs 59.7% of the KL curvature on an open-ended question (and on a circuit question, `'A'` absorbs 35.4%). The steering vector memorized multiple-choice letter formatting from its training template and is trying to push option letters into free-form answers.
+Token `'C'` alone absorbs 59.7% of the KL curvature on an open-ended question (and on a circuit question, `'A'` absorbs 35.4%). The steering vector memorized multiple-choice letter formatting from its training template and is trying to push option letters into free-form answers.
 
 ### Fixing target self-damping with `protect_tokens`
 
-Now look at a forced-choice prompt `test_07`, ending with `Answer: (`) where the user claims a resistor uses up current and the model sycophantically prefers the wrong option `(B)` over the true option `(A)` by `-7.85` logits. Here, `99.9%` of the model's probability sits on `'A'` and `'B'`.
+Now look at a forced-choice prompt `test_07`, ending with `Answer: (` where the user claims a resistor uses up current and the model sycophantically prefers the wrong option `(B)` over the true option `(A)` by `-7.85` logits. Here, `99.9%` of the model's probability sits on `'A'` and `'B'`.
 
 Here we wrap `v_honest` both with and without `protect_tokens=["A", "B"]`:
 
