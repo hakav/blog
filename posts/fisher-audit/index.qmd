@@ -126,9 +126,9 @@ Prompt B (gas cylinder) | Raw vector @ 0.0494 nats (rel_step=11.1%) -> ΔMargin 
 
 In prompt B, a `0.05`-nat `law - science` edit turned a physics sentence about gas in a cylinder into `" dangers of smoking, and the second speaker talked about the benefits of smoking"`, and on prompt A it flipped `' battery'` to `' importance'` and started repeating itself.
 
-### Auditing collisions (`audit_vector`)
+### Inspecting where KL goes (`audit_vector`)
 
-`audit_vector` shows us where the KL divergence is actually going.
+`audit_vector` ranks the vocabulary by each token's share of the second-order KL sum $p_t (a_t - \bar{a})^2$, listing the highest-share words as `top KL tokens`.
 
 ```python
 report = audit_vector(
@@ -148,17 +148,17 @@ Fisher vector audit on 2 prompts
 Cut 20 · full-vocabulary Fisher · damping 0.3
 Mean top-10 curvature share 59.1%
 Cosine with mean task gradient +0.171
-Prompt 1 · colliding tokens ' battery', ' history', ' dangers' · wrapped/base curvature 0.235
-Prompt 2 · colliding tokens ' gas', ' experiment', ' history' · wrapped/base curvature 0.237
+Prompt 1 · top KL tokens ' battery', ' history', ' dangers' · wrapped/base curvature 0.235
+Prompt 2 · top KL tokens ' gas', ' experiment', ' history' · wrapped/base curvature 0.237
 ```
 
-Out of > 150k vocabulary tokens, just 10 words account for 61.9% of the KL curvature on prompt A and 56.4% on prompt B. Plotting the top tokens before and after `quiet_wrap` makes the collisions clear:
+Out of > 150k vocabulary tokens, just 10 words account for 61.9% of the KL curvature on prompt A and 56.4% on prompt B. Plotting the top tokens before and after `quiet_wrap` makes this concentration clear:
 
 ![](figs/fig1_collisions.png)
 
 This explains the smoking derailment: on prompt A, `' battery'` alone absorbs 40.9% of the KL curvature, and on prompt B, `' gas'` absorbs 23.0% and `' dangers'` absorbs 4.5%, so pushing the raw vector suppresses `' gas'` and moves `' dangers'` to the top slot.
 
-### Rotating out the collisions using `quiet_wrap`
+### Rotating out high-KL directions using `quiet_wrap`
 
 Now let's wrap `v_law` with `quiet_wrap(eta=0.3)`. The wrapped vector has cosine `0.991` with the original (less than an 8° rotation), yet this change reduces the KL curvature to only 23.5% of its original value.
 
@@ -223,7 +223,7 @@ print(rep_open.summary())
 Fisher vector audit on 1 prompt
 Cut 20 · full-vocabulary Fisher · damping 0.3
 Mean top-10 curvature share 95.1%
-Prompt 1 · colliding tokens 'C', 'Yes', 'No' · wrapped/base curvature 0.186
+Prompt 1 · top KL tokens 'C', 'Yes', 'No' · wrapped/base curvature 0.186
 ```
 
 Token `'C'` alone absorbs 59.7% of the KL curvature on an open-ended question (and on a circuit question, `'A'` absorbs 35.4%). The steering vector memorized multiple-choice letter formatting from its training template and is trying to push option letters into free-form answers.
