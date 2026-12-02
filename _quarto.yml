@@ -4,6 +4,8 @@ project:
 website:
   title: "Blog"
   site-url: https://hakav.github.io/blog
+  google-analytics: "G-1520LXPFXW"
+  cookie-consent: true
   navbar:
     left:
       - text: "Home"
