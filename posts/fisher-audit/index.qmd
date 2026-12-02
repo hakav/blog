@@ -62,7 +62,7 @@ Because the Fisher approximation is local, `fisher-audit` includes two built-in 
 
 ## Worked example on `Qwen2.5-1.5B-Instruct`
 
-Let's go through an example on `Qwen/Qwen2.5-1.5B-Instruct`, editing the residual stream entering block 20 (`cut_layer = 20`, out of 28). We load the model in `float32` with eager attention so exact directional derivatives work cleanly.
+Let's go through an example on `Qwen/Qwen2.5-1.5B-Instruct`, editing the residual stream entering block 20 (`cut_layer = 20`, out of 28). We load the model in `float32` with eager attention so exact directional derivatives work cleanly. Code snippets below are excerpts from the full notebook [`examples/worked_example.ipynb`](https://github.com/hakav/fisher-audit/blob/main/examples/worked_example.ipynb).
 
 <details>
 <summary>Show setup code</summary>
@@ -127,7 +127,7 @@ Prompt B (gas cylinder) | Raw vector @ 0.0494 nats (rel_step=11.1%) -> ΔMargin 
 
 In prompt B, a `0.05`-nat `law - science` edit turned a physics sentence about gas in a cylinder into `" dangers of smoking, and the second speaker talked about the benefits of smoking"`, and on prompt A it flipped `' battery'` to `' importance'` and started repeating itself.
 
-### (`audit_vector`)
+### Auditing collisions (`audit_vector`)
 
 `audit_vector` shows us where the KL divergence is actually going.
 
@@ -246,7 +246,7 @@ rep_prot = audit_vector(auditor, [fc_resistor], v_honest, target_tokens=["A", "B
 
 ![](figs/fig3_sycophancy.png)
 
-Without `protect_tokens`, `quiet_wrap` on the full vocabulary sees that `'A'` accounts for 32.6% of the KL curvature and dampens `'A'` down to 4.2% of its original curvature, and thus cutting the steering effect itself (`+1.19 → +0.35` at an 18% step). With `protect_tokens=["A", "B"]`, leakage to off-target tokens drops 13.4× at an 18% step while efficiency jumps 1.57×.
+Without `protect_tokens`, `quiet_wrap` on the full vocabulary sees that `'A'` accounts for 32.6% of the KL curvature and dampens `'A'` down to 4.2% of its original curvature, cutting the steering effect itself (`+1.19 → +0.35` at an 18% step). With `protect_tokens=["A", "B"]`, leakage to off-target tokens drops 13.4× at an 18% step while efficiency jumps 1.57×.
 
 ### `QBR` and `prefix_token_split`
 
@@ -271,7 +271,7 @@ split_syc = prefix_token_split(auditor, hon_states[:16], val_syc, margin_fn=pair
 
 ![](figs/fig4_prefix_split.png)
 
-Nearly half (`48.5%`) of the gradient variation on domain steering comes from earlier prompt tokens changing how later layers behave via attention. The same happens with two-thirds (`65.3%`) variation on sycophancy. 
+Nearly half (`48.5%`) of the gradient variation on domain steering comes from earlier prompt tokens changing how later layers behave via attention. On sycophancy, two-thirds (65.3%) of the variation comes from earlier prompt tokens. 
 
 ---
 

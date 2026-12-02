@@ -1,12 +1,12 @@
 freeze: true
-author: "Joel Hakavuori"
+#author: "Joel Hakavuori"
 title-block-banner: false
-citation: true
+#citation: true
 
 format:
   html:
     reference-location: margin
-    citation-location: margin
+#    citation-location: margin
     code-fold: true
     code-tools: true
     grid:
