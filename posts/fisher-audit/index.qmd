@@ -3,7 +3,7 @@ title: "Analyzing steering vectors"
 date: "2026-12-02"
 ---
 
-## Why steering vectors need an audit
+## Introduction
 
 One of the simplest ways to modify an LLM's behavior is to add a vector $v$ to the residual stream state $h$ at some layer of the model. For example, difference-of-means builds $v$ by running two sets of contrasting prompts, for example formal versus casual or science versus law, and taking the difference between their average states.
 
