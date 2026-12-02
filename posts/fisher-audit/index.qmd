@@ -44,8 +44,6 @@ Because $p(h) = \mathrm{softmax}(z(h))$, the log-probability gradient for token 
 This formula is very useful, as it implies that you only need first derivatives of the network. By the chain rule, the network's second derivative $\frac{d^2 z}{d\alpha^2}$ multiplies $\nabla_z \mathrm{KL}\big|_{\alpha=0} = 0$ and vanishes completely. Computing $a_t$ requires only a single forward directional derivative (`torch.func.jvp`) through the remaining layers.
 Also, each token contributes $p_t (a_t - \bar{a})^2 \ge 0$ to the sum, and dividing by the total gives the exact fraction of KL absorbed by the vocabulary.
 
-### Quieting collisions with a small rotation
-
 If a steering vector $v$ has a large value of $v^\top F(h) v$, it is aligned with directions that have a large effect on high-probability words. To stay close to $v$ while avoiding those high-curvature directions, `quiet_wrap` computes the dampened direction
 
 $$u_{\text{wrap}} \propto \big(F(h) + \eta \lambda_{\max} I\big)^{-1} v,$$
