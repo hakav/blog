@@ -50,7 +50,7 @@ $$u_{\text{wrap}} \propto \big(F(h) + \eta \lambda_{\max} I\big)^{-1} v,$$
 
 where $\lambda_{\max}$ is the largest eigenvalue of $F(h)$ and $\eta > 0$ (typically `0.1`–`0.3`) trades off staying close to $v$ against cutting KL. We avoid building the full $d \times d$ matrix, and instead use 8 steps of the Lanczos algorithm to solve this system using only matrix-vector products $F(h)w$ (one forward directional derivative and one backward pass each).
 
-Here, it is important to note that on e.g., multiple-choice prompts where `99.9%` of the probability mass sits on `'A'` and `'B'`, penalizing *all* KL would penalize moving `'A'` against `'B'`, which would dampen the shift you want. Passing `protect_tokens=["A", "B"]` removes probability flow *between* `'A'` and `'B'` from $F(h)$, penalizing only probability leaking onto the rest of the vocabulary.
+It is worth noting that on, e.g., multiple-choice prompts where `99.9%` of the probability mass sits on `'A'` and `'B'`, penalizing all KL would penalize moving `'A'` against `'B'`, which would dampen the shift you want. Passing `protect_tokens=["A", "B"]` removes probability flow *between* `'A'` and `'B'` from $F(h)$, penalizing only probability leaking onto the rest of the vocabulary.
 
 
 Because the Fisher approximation is local, `fisher-audit` includes two built-in sanity checks:
