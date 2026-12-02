@@ -92,7 +92,6 @@ auditor = FisherAuditor.from_model(model, tokenizer, cut_layer=CUT_LAYER, device
 
 </details>
 
-## Steering example
 
 For convenience, `fisher-audit` bundles two small prompt sets which we'll use here. The first (`datasets/linguistic_contrasts.json`) includes 16 training sentences in a science setting and 16 in a law/civic setting, plus 16 held-out test sentences. We build a difference-of-means steering vector pointing from science toward law (`v_law = mean(law) - mean(science)`).
 
