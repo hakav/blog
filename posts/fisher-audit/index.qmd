@@ -280,3 +280,9 @@ Nearly half (`48.5%`) of the gradient variation on domain steering comes from ea
 
 - **Repository & installation:** [`github.com/hakav/fisher-audit`](https://github.com/hakav/fisher-audit)
 - **Full standalone Jupyter notebook** (all runnable cells, adapter verification checks, full per-token tables, and additional QBR curves): [`examples/worked_example.ipynb`](https://github.com/hakav/fisher-audit/blob/main/examples/worked_example.ipynb)
+
+## Related work
+
+This project began as a separate investigation into possible generalizations of the Jacobian lens (J-lens) for activations, in particular whether Hessians of a target logit margin at intermediate layers could spot nonlinear features that linear probes miss. Those experiments were largely unsuccessful, which motivated looking at the local curvature of the next-token KL divergence itself.
+Only after building fisher-audit and running the experiments did I notice that this idea was recently studied by Wang, Zhao, Cao, Yao, and Shu in FishBack: Pullback Fisher Geometry for Optimal Activation Steering in Transformers (arXiv:2605.17231, May 2026). Accordingly, this post should be considered an independent implementation and a few concrete case studies of where local Fisher steering holds up.
+
